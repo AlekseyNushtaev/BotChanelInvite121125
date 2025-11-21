@@ -5,7 +5,7 @@ from aiogram.enums import ParseMode
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 from bot import bot
-from config import CHANEL_LINK, VPN_LINK
+from config import CHANEL_LINK, VPN_LINK, ADMIN_IDS
 
 router = Router()
 
@@ -36,6 +36,11 @@ async def handle_photo(message: types.Message):
 💚 УСЛОВИЯ ВЫПОЛНЕНЫ, ЗАБИРАЙ СВОЙ ПРИЗ! Информация в <a href="{CHANEL_LINK}">крайнем посте</a>        
         '''
         await message.answer(text, parse_mode=ParseMode.HTML)
+        for admin in ADMIN_IDS:
+            try:
+                await message.forward(admin)
+            except:
+                pass
     except:
         pass
     try:
@@ -47,3 +52,12 @@ async def handle_photo(message: types.Message):
         await message.answer(text, parse_mode=ParseMode.HTML, reply_markup=kb)
     except:
         pass
+
+
+@router.message(F.text)
+async def handle_text(message: types.Message):
+    for admin in ADMIN_IDS:
+        try:
+            await message.forward(admin)
+        except:
+            pass
